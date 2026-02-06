@@ -142,7 +142,7 @@ async def collection_info(collection_name: str) -> str:
         collection_info = client.get_collection(collection_name)
         return json.dumps(
             {
-                
+
                 "vectors_count": collection_info.vectors_count,
                 "points_count": collection_info.points_count,
                 "dimension": collection_info.config.params.vectors.size,
@@ -154,6 +154,11 @@ async def collection_info(collection_name: str) -> str:
         return json.dumps({"error": str(e)})
 
 
+def main():
+    """Main entry point for the MCP server"""
+    mcp.run(transport="stdio")
+
+
 if __name__ == "__main__":
     # Run the server
-    mcp.run(transport="stdio")
+    main()
